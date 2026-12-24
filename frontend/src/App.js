@@ -24,7 +24,7 @@ function App() {
     <div className="App">
       {!failureMessage && !successMessage ? 'Fetching...' : null}
       {failureMessage ? failureMessage : null}
-   {successMessage ? `cool world, built by Malak! SucCess ID: ${successMessage}` : null}
+   {successMessage ? `cool world, built by Angel! SucCess ID: ${successMessage}` : null}
     </div>
   );
 }

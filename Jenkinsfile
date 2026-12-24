@@ -5,10 +5,11 @@ pipeline {
         AWS_REGION     = "us-east-2"                 // Matches your Terraform deployment region (Ohio)
         FRONTEND_IMAGE = "devops-challenge-frontend" // Matches your frontend ECR repository name
         BACKEND_IMAGE  = "devops-challenge-backend"  // Matches your backend ECR repository name
-        AWS_ACCOUNT_ID = "<YOUR_12_DIGIT_ACCOUNT_ID>" // Replace with your AWS Account ID
+      AWS_ACCOUNT_ID = "152844031355" // Replace with your AWS Account ID
         ECS_CLUSTER    = "devops-challenge-cluster"  // Matches your ECS cluster name from ecs.tf
         FRONTEND_REPO  = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}about:sanitized{FRONTEND_IMAGE}"
         BACKEND_REPO   = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}about:sanitized{BACKEND_IMAGE}"
+
     }
 
     stages {

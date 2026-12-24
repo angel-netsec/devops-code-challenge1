@@ -1,3 +1,3 @@
 module.exports = {
-  CORS_ORIGIN: 'http://amazonaws.com'
-};
+  CORS_ORIGIN: process.env.CORS_ORIGIN || 'http://localhost:3000'
+}

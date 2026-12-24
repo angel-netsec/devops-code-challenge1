@@ -1,5 +1,5 @@
 const config = {
-  backendUrl: 'http://localhost:8081/'
+  backendUrl: '/api/'
 }
 
 export default config

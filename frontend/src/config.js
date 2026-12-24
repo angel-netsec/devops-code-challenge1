@@ -1,1 +1,5 @@
-export const API_URL = 'http://localhost:8081/'  // use your backend's port
+const config = {
+  backendUrl: 'http://localhost:8081/'
+}
+
+export default config

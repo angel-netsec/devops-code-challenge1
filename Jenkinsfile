@@ -7,8 +7,8 @@ pipeline {
         BACKEND_IMAGE  = "devops-challenge-backend"  // Matches your backend ECR repository name
         AWS_ACCOUNT_ID = "152844031355"              // Your 12-digit AWS Account ID
         ECS_CLUSTER    = "devops-challenge-cluster"  // Matches your ECS cluster name from ecs.tf
-     FRONTEND_REPO  = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}about:sanitized{FRONTEND_IMAGE}"
-     BACKEND_REPO   = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}about:sanitized{BACKEND_IMAGE}"
+       FRONTEND_REPO = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${FRONTEND_IMAGE}"
+    BACKEND_REPO  = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${BACKEND_IMAGE}"
 
     }
 

@@ -17,7 +17,7 @@ pipeline {
                 // Pulls the latest code from your main branch using the GitHub PAT credential created in Step 4.9
                 git branch: 'main',
                     credentialsId: 'github-creds',
-                    url: 'https://github.com'
+                    url:  'https://github.com/angel-netsec/devops-code-challenge1.git'
             }
         }
 

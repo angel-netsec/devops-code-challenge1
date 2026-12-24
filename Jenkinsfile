@@ -5,11 +5,10 @@ pipeline {
         AWS_REGION     = "us-east-2"                 // Matches your Terraform deployment region (Ohio)
         FRONTEND_IMAGE = "devops-challenge-frontend" // Matches your frontend ECR repository name
         BACKEND_IMAGE  = "devops-challenge-backend"  // Matches your backend ECR repository name
-      AWS_ACCOUNT_ID = "152844031355" // Replace with your AWS Account ID
+        AWS_ACCOUNT_ID = "152844031355"              // Your 12-digit AWS Account ID
         ECS_CLUSTER    = "devops-challenge-cluster"  // Matches your ECS cluster name from ecs.tf
         FRONTEND_REPO  = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}about:sanitized{FRONTEND_IMAGE}"
         BACKEND_REPO   = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}about:sanitized{BACKEND_IMAGE}"
-
     }
 
     stages {
@@ -18,7 +17,7 @@ pipeline {
                 // Pulls the latest code from your main branch using the GitHub PAT credential created in Step 4.9
                 git branch: 'main',
                     credentialsId: 'github-creds',
-                    url:  'https://github.com/angel-netsec/devops-code-challenge1.git'
+                    url: 'https://github.com/angel-netsec/devops-code-challenge1.git'
             }
         }
 

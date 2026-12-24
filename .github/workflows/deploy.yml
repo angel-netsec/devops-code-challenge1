@@ -1,0 +1,51 @@
+name: Deploy to ECS
+
+on:
+  push:
+    branches: [ gitops ]
+
+env:
+  AWS_REGION: us-east-2
+  ECR_FRONTEND: 152844031355.dkr.ecr.us-east-2.amazonaws.com/devops-challenge-frontend
+  ECR_BACKEND: 152844031355.dkr.ecr.us-east-2.amazonaws.com/devops-challenge-backend
+  CLUSTER_NAME: devops-challenge-cluster
+  FRONTEND_SVC: devops-challenge-frontend-service
+  BACKEND_SVC: devops-challenge-backend-service
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::152844031355:role/GitHubActionsECSDeploy
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push frontend image
+        run: |
+          docker build -t $ECR_FRONTEND:latest ./frontend
+          docker push $ECR_FRONTEND:latest
+
+      - name: Build and push backend image
+        run: |
+          docker build -t $ECR_BACKEND:latest ./backend
+          docker push $ECR_BACKEND:latest
+
+      - name: Update ECS frontend service
+        run: |
+          aws ecs update-service --cluster "$CLUSTER_NAME" --service "$FRONTEND_SVC" --force-new-deployment
+
+      - name: Update ECS backend service
+        run: |
+          aws ecs update-service --cluster "$CLUSTER_NAME" --service "$BACKEND_SVC" --force-new-deployment
